@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVALSI Italiano — Simulazioni</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1a2e;--ink2:#3d3d5c;--ink3:#7a7a9a;
+  --paper:#fafaf7;--paper2:#f0f0ea;--paper3:#e4e4db;
+  --accent:#2d5a8e;--accent-light:#dde8f5;--accent-mid:#4a7ab5;
+  --green:#2d7a4f;--green-light:#ddf0e8;
+  --red:#8e2d2d;--red-light:#f5dddd;
+  --amber:#7a5a1a;--amber-light:#f5eddd;
+  --purple:#4a2d8e;--purple-light:#ede8f5;
+  --teal:#1a6e6e;--teal-light:#e0f2f2;
+  --r:10px;--rm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;}
+.page{display:none;min-height:100vh;}.page.active{display:block;}
+
+nav{position:sticky;top:0;z-index:100;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;}
+.nav-logo{font-family:'Lora',serif;color:#fff;font-size:17px;}
+.nav-logo span{color:#7aadde;}
+.nav-links{display:flex;gap:8px;}
+.nav-btn{background:transparent;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.8);padding:6px 14px;border-radius:99px;font-size:13px;cursor:pointer;font-family:inherit;transition:all 0.18s;}
+.nav-btn:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.nav-btn.active-nav{background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.4);}
+
+.hero{background:linear-gradient(135deg,var(--ink) 0%,#2a3f6e 100%);color:white;padding:4rem 2rem 5rem;text-align:center;}
+.hero h1{font-family:'Lora',serif;font-size:clamp(28px,5vw,44px);font-weight:600;line-height:1.2;margin-bottom:1rem;}
+.hero p{font-size:16px;opacity:0.75;max-width:520px;margin:0 auto 2rem;line-height:1.65;}
+.hero-cards{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;}
+.hero-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:var(--r);padding:1.5rem 2rem;text-align:left;min-width:200px;max-width:240px;cursor:pointer;transition:all 0.22s;}
+.hero-card:hover{background:rgba(255,255,255,0.14);transform:translateY(-3px);}
+.hero-card .icon{font-size:28px;margin-bottom:12px;}
+.hero-card h3{font-size:16px;font-weight:500;margin-bottom:6px;}
+.hero-card p{font-size:13px;opacity:0.65;line-height:1.5;}
+
+.container{max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+.wide-container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;}
+.card{background:white;border:1px solid var(--paper3);border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem;}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:99px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;border:none;transition:all 0.18s;}
+.btn-primary{background:var(--accent);color:white;}.btn-primary:hover{background:var(--accent-mid);}
+.btn-large{padding:13px 28px;font-size:15px;}
+.btn-outline{background:transparent;border:1px solid var(--paper3);color:var(--ink2);}.btn-outline:hover{background:var(--paper2);}
+.btn-ghost{background:transparent;color:var(--ink3);border:none;}.btn-ghost:hover{color:var(--accent);}
+.btn-success{background:var(--green);color:white;}
+.btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:10px 14px;border:1px solid var(--paper3);border-radius:var(--rm);font-size:14px;font-family:inherit;background:white;color:var(--ink);transition:border-color 0.15s;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);}
+textarea{resize:vertical;min-height:90px;line-height:1.6;}
+label{font-size:13px;color:var(--ink2);display:block;margin-bottom:5px;font-weight:500;}
+.field{margin-bottom:1rem;}
+
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;letter-spacing:0.02em;}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-amber{background:var(--amber-light);color:var(--amber);}
+.badge-blue{background:var(--accent-light);color:var(--accent);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+.badge-teal{background:var(--teal-light);color:var(--teal);}
+.badge-gray{background:var(--paper2);color:var(--ink3);}
+
+.progress-track{background:var(--paper3);border-radius:99px;height:5px;}
+.progress-fill{background:var(--accent);height:5px;border-radius:99px;transition:width 0.4s ease;}
+
+.section-header{margin-bottom:1.5rem;}
+.section-header h2{font-family:'Lora',serif;font-size:22px;font-weight:600;margin-bottom:4px;}
+.section-header p{font-size:14px;color:var(--ink3);}
+
+.tabs{display:flex;gap:4px;background:var(--paper2);border-radius:var(--r);padding:4px;margin-bottom:1.5rem;}
+.tab{flex:1;text-align:center;padding:8px 12px;border-radius:var(--rm);font-size:13px;font-weight:500;cursor:pointer;color:var(--ink3);border:none;background:transparent;font-family:inherit;transition:all 0.18s;}
+.tab.active{background:white;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.08);}
+
+.timer-pill{font-size:15px;font-weight:600;padding:7px 16px;border-radius:99px;background:var(--accent-light);color:var(--accent);letter-spacing:0.03em;}
+.timer-pill.warn{background:var(--amber-light);color:var(--amber);}
+.timer-pill.danger{background:var(--red-light);color:var(--red);}
+
+.q-section-divider{background:var(--paper2);border-left:4px solid var(--accent);border-radius:var(--rm);padding:10px 14px;margin-bottom:1rem;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink2);}
+.q-section-divider.grammar{border-left-color:var(--purple);}
+.q-section-divider.periodo{border-left-color:var(--teal);}
+.q-section-divider.aperta{border-left-color:var(--amber);}
+
+.q-card{background:white;border:1px solid var(--paper3);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem;}
+.q-meta{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+.q-text{font-size:15px;font-weight:500;color:var(--ink);line-height:1.6;margin-bottom:1.25rem;}
+.q-options{display:flex;flex-direction:column;gap:8px;}
+.q-opt{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border:1px solid var(--paper3);border-radius:var(--rm);cursor:pointer;font-size:14px;line-height:1.5;color:var(--ink2);transition:all 0.15s;user-select:none;}
+.q-opt:hover{border-color:var(--accent-mid);background:var(--accent-light);}
+.q-opt.selected{border-color:var(--accent);background:var(--accent-light);color:var(--ink);font-weight:500;}
+.q-opt input[type=radio]{margin-top:2px;accent-color:var(--accent);flex-shrink:0;}
+
+.reading-box{background:white;border:1px solid var(--paper3);border-radius:var(--r);padding:2rem;margin-bottom:1.5rem;border-left:4px solid var(--accent);}
+.reading-box .text-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:6px;}
+.reading-box h2{font-family:'Lora',serif;font-size:20px;font-weight:600;margin-bottom:1.25rem;}
+.reading-box p{font-size:15px;line-height:1.85;color:var(--ink2);margin-bottom:1rem;font-family:'Lora',serif;}
+.reading-box p:last-child{margin-bottom:0;}
+
+.keyword-hint{background:var(--amber-light);border:1px solid #e8d5a0;border-radius:var(--rm);padding:10px 14px;margin-top:10px;font-size:13px;}
+.keyword-hint strong{color:var(--amber);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:5px;}
+.kw-pill{display:inline-block;background:white;border:1px solid #d4b870;color:var(--amber);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 3px 2px 0;}
+
+.rubric-box{background:var(--purple-light);border:1px solid #c8b8e8;border-radius:var(--rm);padding:10px 14px;margin-bottom:10px;font-size:13px;}
+.rubric-box strong{color:var(--purple);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:6px;}
+.rubric-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(74,45,142,0.1);font-size:12px;color:var(--ink2);gap:10px;}
+.rubric-row:last-child{border-bottom:none;}
+.rubric-row .r-pts{font-weight:600;color:var(--purple);flex-shrink:0;}
+
+.score-ring-wrap{display:flex;flex-direction:column;align-items:center;padding:1.5rem 0;}
+.score-big{font-family:'Lora',serif;font-size:52px;font-weight:600;line-height:1;}
+.score-denom{font-size:18px;color:var(--ink3);}
+.score-label{font-size:14px;color:var(--ink3);margin-top:6px;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:1.5rem;}
+.stat-box{background:white;border:1px solid var(--paper3);border-radius:var(--r);padding:1.25rem;text-align:center;}
+.stat-box .num{font-family:'Lora',serif;font-size:32px;font-weight:600;color:var(--ink);}
+.stat-box .lbl{font-size:12px;color:var(--ink3);margin-top:4px;}
+
+.student-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--paper3);border-radius:var(--rm);margin-bottom:8px;background:white;font-size:14px;}
+.student-row:hover{background:var(--paper);}
+.student-name-cell{font-weight:500;}
+.mini-bar{height:4px;background:var(--paper3);border-radius:99px;margin-top:4px;}
+.mini-fill{height:4px;border-radius:99px;background:var(--accent);}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(20,20,40,0.55);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--paper);border-radius:var(--r);max-width:700px;width:100%;max-height:88vh;overflow-y:auto;padding:2rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.25);}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--paper2);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--paper3);}
+
+.ans-row{border:1px solid var(--paper3);border-radius:var(--rm);padding:12px 14px;margin-bottom:8px;}
+.ans-row.open-ans{border-color:var(--amber);background:var(--amber-light);}
+.ans-row.correct{border-color:var(--green);background:var(--green-light);}
+.ans-row.wrong{border-color:var(--red);background:var(--red-light);}
+.ans-q{font-size:13px;font-weight:500;margin-bottom:6px;}
+.ans-given{font-size:13px;color:var(--ink2);}
+
+.flex{display:flex;}.flex-center{display:flex;align-items:center;}.flex-between{display:flex;align-items:center;justify-content:space-between;}
+.gap-sm{gap:8px;}.gap-md{gap:12px;}
+.mt-sm{margin-top:8px;}.mt-md{margin-top:1rem;}.mt-lg{margin-top:1.5rem;}
+.mb-sm{margin-bottom:8px;}
+.text-sm{font-size:13px;}.text-muted{color:var(--ink3);}
+.divider{border:none;border-top:1px solid var(--paper3);margin:1.25rem 0;}
+.hidden{display:none!important;}
+.italic{font-style:italic;}
+
+@media(max-width:600px){
+  .student-row{grid-template-columns:1fr 1fr;}
+  .student-row .hide-mobile{display:none;}
+  nav{padding:0 1rem;}
+  .hero{padding:2.5rem 1rem 3rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">INVALSI <span>Italiano</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active-nav" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('student')">Esercitazione</button>
+    <button class="nav-btn" onclick="showPage('teacher-login')">Insegnante</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>Preparati all'INVALSI<br><em>di Italiano</em></h1>
+    <p>Simulazioni complete per la terza media: comprensione del testo, analisi logica, analisi del periodo e risposte argomentative.</p>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="showPage('student')">
+        <div class="icon">📖</div>
+        <h3>Studente</h3>
+        <p>Svolgi la simulazione completa con tutte le sezioni</p>
+      </div>
+      <div class="hero-card" onclick="showPage('teacher-login')">
+        <div class="icon">📊</div>
+        <h3>Insegnante</h3>
+        <p>Dashboard con risultati, griglie di valutazione e punteggi</p>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="section-header mt-lg">
+      <h2>Struttura della prova</h2>
+      <p>Ogni simulazione è divisa in quattro sezioni — 24 domande totali, 50 minuti</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;">
+      <div class="card"><div style="font-size:22px;margin-bottom:8px;">📝</div><h3 style="font-size:14px;font-weight:600;margin-bottom:5px;">Comprensione del testo</h3><p style="font-size:13px;color:var(--ink3);line-height:1.6;">12 domande su lettura, lessico, struttura e figure retoriche</p></div>
+      <div class="card"><div style="font-size:22px;margin-bottom:8px;">🔬</div><h3 style="font-size:14px;font-weight:600;margin-bottom:5px;">Analisi logica</h3><p style="font-size:13px;color:var(--ink3);line-height:1.6;">5 domande su soggetto, predicato e complementi</p></div>
+      <div class="card"><div style="font-size:22px;margin-bottom:8px;">🔗</div><h3 style="font-size:14px;font-weight:600;margin-bottom:5px;">Analisi del periodo</h3><p style="font-size:13px;color:var(--ink3);line-height:1.6;">5 domande su proposizioni, congiunzioni e subordinate</p></div>
+      <div class="card"><div style="font-size:22px;margin-bottom:8px;">✍️</div><h3 style="font-size:14px;font-weight:600;margin-bottom:5px;">Risposte aperte</h3><p style="font-size:13px;color:var(--ink3);line-height:1.6;">2 domande con parole guida e griglia di valutazione per il docente</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT -->
+<div class="page" id="page-student">
+  <div class="container">
+    <div id="student-entry">
+      <div class="section-header mt-lg">
+        <h2>Simulazione INVALSI</h2>
+        <p>Comprensione · Analisi logica · Analisi del periodo · Terza media</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:1rem;font-family:'Lora',serif;">Prima di iniziare</h3>
+        <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:1.25rem;">Leggi con attenzione il testo, poi rispondi alle domande nelle quattro sezioni. Per le risposte aperte troverai delle <strong>parole guida</strong> per orientarti. Hai <strong>50 minuti</strong> di tempo.</p>
+        <div class="field">
+          <label>Il tuo nome e cognome</label>
+          <input type="text" id="inp-name" placeholder="Es. Chiara Bianchi" />
+        </div>
+        <div class="field">
+          <label>Seleziona l'esercitazione</label>
+          <select id="sel-exercise">
+            <option value="0">Esercitazione 1 — La voce del fiume (narrativo)</option>
+            <option value="1">Esercitazione 2 — Il lupo in Italia (espositivo)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-large" style="width:100%;margin-top:8px;" onclick="startExercise()">Inizia la prova →</button>
+      </div>
+    </div>
+
+    <div id="exercise-ui" class="hidden">
+      <div class="flex-between" style="margin-bottom:1rem;">
+        <div>
+          <span style="font-size:13px;color:var(--ink3);" id="ex-progress-label">Domanda 1 di 24</span>
+          <div class="progress-track" style="width:220px;margin-top:6px;"><div class="progress-fill" id="ex-progress" style="width:0%"></div></div>
+        </div>
+        <div class="timer-pill" id="ex-timer">50:00</div>
+      </div>
+      <div class="reading-box" id="reading-panel"></div>
+      <div id="questions-panel"></div>
+      <div class="flex-between" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" id="btn-prev" onclick="exNavigate(-1)">← Indietro</button>
+        <button class="btn btn-primary" id="btn-next" onclick="exNavigate(1)">Avanti →</button>
+      </div>
+    </div>
+
+    <div id="results-ui" class="hidden">
+      <div class="section-header mt-lg"><h2>Prova completata!</h2><p id="res-name-label"></p></div>
+      <div class="card" style="text-align:center;">
+        <div class="score-ring-wrap">
+          <div class="score-big" id="res-score">—</div>
+          <div class="score-denom" id="res-denom">/ 46 pt</div>
+          <div class="score-label" id="res-level-label"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:1rem;">
+          <div class="stat-box"><div class="num" style="font-size:20px;" id="res-correct">0</div><div class="lbl">Corrette</div></div>
+          <div class="stat-box"><div class="num" style="font-size:20px;" id="res-wrong">0</div><div class="lbl">Errate</div></div>
+          <div class="stat-box"><div class="num" style="font-size:20px;" id="res-grammar">0</div><div class="lbl">Pt grammatica</div></div>
+          <div class="stat-box"><div class="num" style="font-size:20px;">2</div><div class="lbl">Aperte da valutare</div></div>
+        </div>
+      </div>
+      <div class="section-header mt-lg mb-sm"><h2>Dettaglio risposte</h2></div>
+      <div id="res-detail"></div>
+      <div class="flex-between" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="resetExercise()">← Nuova prova</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER LOGIN -->
+<div class="page" id="page-teacher-login">
+  <div class="container" style="max-width:400px;">
+    <div class="section-header mt-lg"><h2>Area insegnante</h2><p>Accedi con il codice docente</p></div>
+    <div class="card">
+      <div class="field">
+        <label>Codice accesso</label>
+        <input type="password" id="teacher-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')teacherLogin()" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="teacherLogin()">Accedi →</button>
+      <p id="login-error" class="text-sm hidden" style="color:var(--red);margin-top:8px;text-align:center;">Codice errato. Riprova.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="wide-container">
+    <div class="flex-between mt-lg" style="margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h2 style="font-family:'Lora',serif;font-size:22px;font-weight:600;">Dashboard — Risultati</h2>
+        <p class="text-sm text-muted" id="dash-subtitle">—</p>
+      </div>
+      <div class="flex gap-sm" style="flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="refreshDashboard()">↻ Aggiorna</button>
+        <button class="btn btn-outline" style="color:var(--red);" onclick="clearAllResults()">🗑 Cancella tutto</button>
+        <button class="btn btn-outline" onclick="exportCSV()">⬇ Esporta CSV</button>
+        <button class="btn btn-ghost text-sm" onclick="showPage('home')">Esci</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="dash-stats"></div>
+    <div class="tabs" id="dash-tabs">
+      <button class="tab active" onclick="switchTab('all')">Tutti</button>
+      <button class="tab" onclick="switchTab('0')">Esercitazione 1</button>
+      <button class="tab" onclick="switchTab('1')">Esercitazione 2</button>
+    </div>
+    <div class="student-row" style="background:var(--paper2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink3);cursor:default;">
+      <div>Studente</div><div>Esercitazione</div><div>Pt chiuse</div>
+      <div class="hide-mobile">Aperte</div><div>Totale</div><div></div>
+    </div>
+    <div id="students-list"><p class="text-muted text-sm" style="margin-top:1rem;text-align:center;">Nessuna prova consegnata ancora.</p></div>
+    <div class="card mt-lg">
+      <div class="flex-between mb-sm">
+        <span style="font-size:14px;font-weight:500;">Media classe (punteggio domande chiuse)</span>
+        <span class="badge badge-blue" id="avg-badge">—</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="avg-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal"><button class="modal-close" onclick="closeModal(null)">✕</button><div id="modal-body"></div></div>
+</div>
+
+<script>
+const EXERCISES=[
+{
+  id:0,title:'La voce del fiume',type:'Testo narrativo',maxMc:46,
+  reading:`<div class="text-label">Testo narrativo</div>
+<h2>La voce del fiume</h2>
+<p>Matteo aveva undici anni quando suo nonno lo portò per la prima volta sulle rive del Serchio. Era un pomeriggio di ottobre, l'aria aveva già il sapore pungente dell'autunno, e le foglie degli ontani si riflettevano nell'acqua come frammenti di uno specchio rotto.</p>
+<p>«Ascolta», disse il nonno, abbassandosi vicino alla riva e posando una mano sul terreno umido.</p>
+<p>Matteo si accucciò accanto a lui. All'inizio sentì solo il rumore confuso dell'acqua che scorreva, un suono indistinto come quello di una folla lontana. Poi, piano piano, cominciò a distinguere qualcosa di più preciso: il tonfo sordo di una pietra rotolata via dalla corrente, il soffio sottile del vento che tagliava la superficie del fiume, il crepitio invisibile delle radici che tenevano il terreno saldamente ancorato alla sponda.</p>
+<p>«Ogni fiume ha la sua voce», spiegò il nonno. «Dipende dalla forma del letto, dalla velocità dell'acqua, dalla stagione. D'estate il Serchio parla fitto e basso; d'inverno urla.»</p>
+<p>Matteo non era sicuro di capire tutto quello che il nonno intendeva dire. Eppure qualcosa dentro di lui si era aperto, come una finestra spalancata su un paesaggio che non aveva mai visto prima. Rimase in silenzio ancora a lungo, anche dopo che il nonno si era rialzato e aveva cominciato a camminare lungo il sentiero. Solo lui e il fiume, in conversazione.</p>
+<p>Tornando a casa in bici, Matteo pensò che forse ascoltare era la cosa più difficile del mondo. Non sentire — quello era facile. Ma davvero ascoltare, con tutto il corpo e tutta la mente, era un'altra cosa completamente.</p>`,
+  questions:[
+    {id:1,type:'mc',sectionType:'comprensione',section:'Comprensione globale',text:'Qual è l\'argomento principale del testo?',opts:['Un ragazzo che impara a pescare con il nonno','Un ragazzo che scopre, grazie al nonno, come davvero ascoltare la natura','Un nonno che racconta la storia del fiume Serchio','Una gita in bicicletta lungo un fiume in autunno'],correct:1,pts:3},
+    {id:2,type:'mc',sectionType:'comprensione',section:'Comprensione globale',text:'Dove si svolge la scena principale del racconto?',opts:['In un bosco di ontani lontano dal paese','Sulle rive del fiume Serchio in ottobre','Su un sentiero di montagna in inverno','In una casa di campagna vicino a un lago'],correct:1,pts:2},
+    {id:3,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Che cosa sente Matteo al primo momento in cui ascolta il fiume?',opts:['Il canto degli uccelli e il vento tra i rami','Un suono preciso e riconoscibile come una voce umana','Un rumore confuso, simile a quello di una folla lontana','Il silenzio totale della natura autunnale'],correct:2,pts:3},
+    {id:4,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Secondo il nonno, da che cosa dipende la voce di un fiume?',opts:['Dalla profondità e dal tipo di pesci presenti','Dalla forma del letto, dalla velocità dell\'acqua e dalla stagione','Dal numero di persone che lo ascoltano','Dalla quantità di pioggia caduta'],correct:1,pts:3},
+    {id:5,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Come viene descritta la sensazione di Matteo dopo aver ascoltato il fiume?',opts:['Come un peso finalmente sollevato','Come un freddo improvviso che dà i brividi','Come una finestra spalancata su un paesaggio mai visto','Come la voglia di raccontarlo a tutti'],correct:2,pts:3},
+    {id:6,type:'mc',sectionType:'comprensione',section:'Lessico',text:'La parola "pungente" riferita all\'aria autunnale significa:',opts:['Sgradevole e pesante','Acuta e fresca, che si avverte nettamente','Bagnata e umida','Profumata di fiori'],correct:1,pts:2},
+    {id:7,type:'mc',sectionType:'comprensione',section:'Lessico',text:'"Parlare fitto e basso" riferito al fiume d\'estate significa:',opts:['Il fiume è quasi silenzioso','Il fiume emette un suono continuo e sommesso','Il fiume è pericoloso','Il fiume scorre molto lentamente'],correct:1,pts:2},
+    {id:8,type:'mc',sectionType:'comprensione',section:'Struttura del testo',text:'Il narratore del racconto è:',opts:['Il nonno, che ricorda il passato','Matteo stesso, in prima persona','Una voce esterna in terza persona','Il fiume, che osserva dall\'acqua'],correct:2,pts:2},
+    {id:9,type:'mc',sectionType:'comprensione',section:'Figure retoriche',text:'"Le foglie si riflettevano come frammenti di uno specchio rotto." Che figura retorica è?',opts:['Metafora','Similitudine','Personificazione','Iperbole'],correct:1,pts:3},
+    {id:10,type:'mc',sectionType:'comprensione',section:'Figure retoriche',text:'"Solo lui e il fiume, in conversazione." È un esempio di:',opts:['Similitudine','Iperbole','Personificazione','Climax'],correct:2,pts:3},
+    {id:11,type:'mc',sectionType:'comprensione',section:'Riflessione',text:'Alla fine, Matteo distingue "sentire" da "ascoltare". Quale affermazione è corretta?',opts:['Sentire è automatico; ascoltare richiede attenzione e partecipazione attiva','Sentire è più difficile di ascoltare','Ascoltare è possibile solo in silenzio totale','Sono sinonimi nel testo'],correct:0,pts:3},
+    {id:12,type:'mc',sectionType:'comprensione',section:'Comprensione globale',text:'Quale cambiamento avviene in Matteo nel racconto?',opts:['Impara a nuotare nel fiume','Passa dall\'indifferenza alla consapevolezza sensoriale e interiore','Decide di diventare un naturalista','Litiga col nonno e poi si riconcilia'],correct:1,pts:3},
+    {id:13,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "Il nonno posò una mano sul terreno umido", qual è il soggetto?',opts:['una mano','il terreno','il nonno','umido'],correct:2,pts:2},
+    {id:14,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "Matteo si accucciò accanto a lui", il sintagma "accanto a lui" è:',opts:['Complemento oggetto','Complemento di luogo (stato in luogo)','Complemento di compagnia','Attributo'],correct:1,pts:2},
+    {id:15,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "Dipende dalla forma del letto, dalla velocità, dalla stagione", "dalla stagione" è:',opts:['Complemento di causa','Complemento di mezzo','Complemento di specificazione','Complemento di argomento'],correct:2,pts:2},
+    {id:16,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "Il nonno spiegò: «Ogni fiume ha la sua voce»", il predicato della proposizione principale è:',opts:['ha','spiegò','fiume','voce'],correct:1,pts:2},
+    {id:17,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'In "Matteo pensò che ascoltare era la cosa più difficile del mondo", la parola "difficile" è:',opts:['Predicato verbale','Nome del predicato nominale','Complemento predicativo','Attributo del soggetto'],correct:1,pts:2},
+    {id:18,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Nella frase "Matteo rimase in silenzio dopo che il nonno si era rialzato", la proposizione "dopo che il nonno si era rialzato" è:',opts:['Proposizione causale','Proposizione temporale','Proposizione concessiva','Proposizione finale'],correct:1,pts:2},
+    {id:19,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'In "Matteo pensò che ascoltare era la cosa più difficile del mondo", la proposizione "che ascoltare era..." è:',opts:['Proposizione relativa','Proposizione oggettiva (completiva diretta)','Proposizione causale','Proposizione temporale'],correct:1,pts:2},
+    {id:20,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Quale congiunzione introduce tipicamente una proposizione concessiva?',opts:['perché','quando','sebbene','affinché'],correct:2,pts:2},
+    {id:21,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Nella frase "come una finestra spalancata su un paesaggio", la proposizione comparativa è introdotta da:',opts:['come','dentro','su','spalancata'],correct:0,pts:2},
+    {id:22,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'La proposizione che contiene il verbo principale da cui dipendono le altre si chiama:',opts:['Proposizione subordinata','Proposizione principale','Proposizione relativa','Proposizione incidentale'],correct:1,pts:2},
+    {id:23,type:'open',sectionType:'aperta',section:'Risposta aperta',text:'Spiega perché Matteo rimane in silenzio anche dopo che il nonno ha ripreso a camminare. Usa informazioni presenti nel testo. (max 4 righe)',pts:6,
+      keywords:['ascolto attivo','conversazione con il fiume','finestra spalancata'],
+      rubric:[['0 pt','Risposta assente o del tutto fuori tema'],['1–2 pt','Risposta vaga, senza riferimenti testuali'],['3–4 pt','Risposta corretta ma superficiale, con un solo riferimento testuale'],['5–6 pt','Risposta completa con almeno due riferimenti testuali e riflessione personale']]},
+    {id:24,type:'open',sectionType:'aperta',section:'Risposta argomentativa',text:'La distinzione tra "sentire" e "ascoltare" vale anche nella vita quotidiana? Porta un esempio concreto dalla tua esperienza. (max 6 righe)',pts:6,
+      keywords:['attenzione','partecipazione attiva','esempio concreto'],
+      rubric:[['0 pt','Risposta assente o del tutto generica'],['1–2 pt','Solo affermazione senza argomentazione'],['3–4 pt','Argomentazione presente ma senza esempio concreto'],['5–6 pt','Argomentazione chiara con esempio personale pertinente']]}
+  ]
+},
+{
+  id:1,title:'Il lupo in Italia',type:'Testo espositivo-argomentativo',maxMc:46,
+  reading:`<div class="text-label">Testo espositivo-argomentativo</div>
+<h2>Il lupo in Italia: ritorno di un predatore</h2>
+<p>Negli anni Settanta del Novecento il lupo era quasi scomparso dalla penisola italiana. A causa della caccia intensiva e della distruzione degli habitat naturali, la popolazione si era ridotta a poche decine di esemplari, confinati sulle montagne appenniniche tra Calabria e Lazio. Oggi, grazie a specifiche leggi di protezione entrate in vigore nel 1971, i lupi in Italia sono oltre tremila e la loro diffusione si estende dalle Alpi alla Sicilia.</p>
+<p>Il ritorno del lupo ha generato reazioni molto diverse. Da un lato i biologi e le associazioni ambientaliste lo considerano un segnale positivo: la presenza di un predatore apicale indica che l'ecosistema è in buona salute. Il lupo regola le popolazioni di ungulati selvatici — cinghiali, caprioli, cervi — impedendo il sovrappopolamento che danneggerebbe i boschi e le colture agricole.</p>
+<p>Dall'altro lato, allevatori e pastori vivono questo ritorno come una minaccia concreta. Gli attacchi ai greggi sono documentati in tutto il paese: nel 2022 sono stati registrati oltre duemila episodi. Per molte famiglie che vivono di pastorizia tradizionale, la perdita di pecore e capre significa una perdita economica significativa e, spesso, l'abbandono dell'attività.</p>
+<p>La convivenza tra uomo e lupo richiede strumenti concreti: i recinti elettrificati, i cani da guardiania come il maremmano, e i rimborsi statali per i danni subiti sono misure già attive, ma non sempre sufficienti né accessibili a tutti. La sfida per i prossimi anni è trovare un equilibrio che tuteli sia la biodiversità sia le comunità rurali.</p>`,
+  questions:[
+    {id:1,type:'mc',sectionType:'comprensione',section:'Comprensione globale',text:'Qual è l\'argomento principale del testo?',opts:['La storia della caccia ai lupi in Italia','Il ritorno del lupo e le diverse opinioni che genera','Le tecniche di allevamento nelle zone montane','Le leggi europee sulla protezione degli animali'],correct:1,pts:3},
+    {id:2,type:'mc',sectionType:'comprensione',section:'Comprensione globale',text:'Quando è entrata in vigore la legge italiana di protezione del lupo?',opts:['Nel 1950','Nel 1971','Nel 1985','Nel 2000'],correct:1,pts:2},
+    {id:3,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Per quale motivo i biologi considerano positivo il ritorno del lupo?',opts:['Riduce i costi dell\'allevamento','È un predatore apicale che segnala un ecosistema sano','Attira turisti interessati alla fauna','Ripulisce i boschi dai rifiuti'],correct:1,pts:3},
+    {id:4,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Quale problema concreto segnalano gli allevatori?',opts:['Il lupo spaventa i turisti','Gli attacchi ai greggi causano perdite economiche e abbandono dell\'attività','Il lupo diffonde malattie alle greggi','I lupi abbattono i recinti'],correct:1,pts:3},
+    {id:5,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Quale misura NON è citata nel testo per la convivenza uomo-lupo?',opts:['Recinti elettrificati','Cani da guardiania','Rimborsi statali','Traslocazione dei lupi in altri paesi'],correct:3,pts:3},
+    {id:6,type:'mc',sectionType:'comprensione',section:'Lessico',text:'"Predatore apicale" significa:',opts:['Un animale che vive sulle cime','Un animale al vertice della catena alimentare','Un predatore molto veloce','Un animale protetto per legge'],correct:1,pts:2},
+    {id:7,type:'mc',sectionType:'comprensione',section:'Lessico',text:'"Ungulati selvatici" indica:',opts:['Animali con le corna dei boschi','Mammiferi selvatici con zoccoli come cinghiali e cervi','Animali domestici allo stato brado','Rettili e anfibi delle zone boschive'],correct:1,pts:2},
+    {id:8,type:'mc',sectionType:'comprensione',section:'Struttura del testo',text:'Come è organizzato il testo?',opts:['Presenta solo il punto di vista degli ambientalisti','Espone una sola tesi con dati scientifici','Espone il problema, due punti di vista opposti e possibili soluzioni','È un racconto con flashback'],correct:2,pts:2},
+    {id:9,type:'mc',sectionType:'comprensione',section:'Connettivi',text:'"Dall\'altro lato" nel terzo paragrafo serve a:',opts:['Indicare una conseguenza','Introdurre un punto di vista contrario al precedente','Spiegare una causa','Riassumere le informazioni'],correct:1,pts:3},
+    {id:10,type:'mc',sectionType:'comprensione',section:'Comprensione globale',text:'Qual è la posizione dell\'autore del testo?',opts:['Chiaramente favorevole al lupo','Contrario alla presenza del lupo','Equilibrato: presenta entrambi i punti di vista','Non prende posizione perché ignorante sull\'argomento'],correct:2,pts:3},
+    {id:11,type:'mc',sectionType:'comprensione',section:'Comprensione analitica',text:'Qual è la "sfida" citata nell\'ultimo paragrafo?',opts:['Aumentare il numero di lupi','Eliminare gli attacchi ai greggi','Trovare un equilibrio tra tutela della biodiversità e delle comunità rurali','Vietare l\'allevamento nelle zone con i lupi'],correct:2,pts:3},
+    {id:12,type:'mc',sectionType:'comprensione',section:'Lessico',text:'La parola "biodiversità" indica:',opts:['La varietà delle specie viventi in un ecosistema','La legge che tutela gli animali','Il numero di lupi in Italia','La quantità di pascoli disponibili'],correct:0,pts:2},
+    {id:13,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "Il lupo regola le popolazioni di ungulati selvatici", qual è il complemento oggetto?',opts:['il lupo','le popolazioni di ungulati selvatici','selvatici','regola'],correct:1,pts:2},
+    {id:14,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "La popolazione si era ridotta a poche decine di esemplari", "a poche decine di esemplari" è:',opts:['Complemento di luogo','Complemento di specificazione','Complemento di limitazione / termine','Attributo'],correct:2,pts:2},
+    {id:15,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "I lupi in Italia sono oltre tremila", il predicato è:',opts:['sono oltre tremila (predicato nominale)','lupi','in Italia','oltre tremila'],correct:0,pts:2},
+    {id:16,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'Nella frase "Gli attacchi ai greggi sono documentati in tutto il paese", "in tutto il paese" è:',opts:['Complemento di specificazione','Complemento di luogo','Soggetto','Complemento di tempo'],correct:1,pts:2},
+    {id:17,type:'mc',sectionType:'grammatica',section:'Analisi logica',text:'In "La perdita di pecore e capre significa una perdita economica significativa", il soggetto è:',opts:['pecore e capre','una perdita economica','la perdita di pecore e capre','significativa'],correct:2,pts:2},
+    {id:18,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Nella frase "Grazie a leggi entrate in vigore nel 1971, i lupi sono oltre tremila", la parte iniziale è:',opts:['Proposizione causale implicita','Proposizione temporale','Proposizione concessiva','Proposizione finale'],correct:0,pts:2},
+    {id:19,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Nella frase "impedendo il sovrappopolamento che danneggerebbe i boschi", la proposizione "che danneggerebbe i boschi" è:',opts:['Proposizione causale','Proposizione relativa','Proposizione finale','Proposizione oggettiva'],correct:1,pts:2},
+    {id:20,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Quale congiunzione introduce una proposizione finale (di scopo)?',opts:['poiché','affinché','sebbene','tuttavia'],correct:1,pts:2},
+    {id:21,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'Nella frase "La sfida è trovare un equilibrio che tuteli sia la biodiversità sia le comunità rurali", la proposizione "che tuteli..." è:',opts:['Proposizione causale','Proposizione temporale','Proposizione relativa','Proposizione oggettiva'],correct:2,pts:2},
+    {id:22,type:'mc',sectionType:'periodo',section:'Analisi del periodo',text:'In una frase del tipo "sebbene le misure siano attive, non sono sempre sufficienti", la proposizione con "sebbene" è:',opts:['Causale','Concessiva','Temporale','Consecutiva'],correct:1,pts:2},
+    {id:23,type:'open',sectionType:'aperta',section:'Risposta aperta',text:'Riassumi le due posizioni principali sul ritorno del lupo in Italia, con informazioni ricavate dal testo. (max 5 righe)',pts:6,
+      keywords:['biodiversità / ecosistema','perdita economica','convivenza'],
+      rubric:[['0 pt','Risposta assente o del tutto fuori tema'],['1–2 pt','Solo una posizione citata, in modo vago'],['3–4 pt','Entrambe le posizioni presenti ma non sviluppate'],['5–6 pt','Entrambe le posizioni chiare, con dati o esempi tratti dal testo']]},
+    {id:24,type:'open',sectionType:'aperta',section:'Risposta argomentativa',text:'Come pensi si dovrebbe risolvere il conflitto tra tutela del lupo ed esigenze degli allevatori? Argomenta con almeno un motivo concreto. (max 6 righe)',pts:6,
+      keywords:['equilibrio','proposta concreta','argomentazione'],
+      rubric:[['0 pt','Risposta assente o generica'],['1–2 pt','Posizione espressa senza argomenti'],['3–4 pt','Un argomento presente ma poco sviluppato'],['5–6 pt','Proposta motivata con almeno due argomenti pertinenti']]}
+  ]
+}
+];
+
+const TEACHER_PWD='Docente#74!';
+const STORAGE_KEY='invalsi_results_v3';
+let currentEx=null,currentQ=0,studentAnswers={},timerInt=null,secsLeft=0,dashFilter='all';
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active-nav'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='dashboard') refreshDashboard();
+}
+
+function teacherLogin(){
+  const pwd=document.getElementById('teacher-pwd').value;
+  if(pwd===TEACHER_PWD){document.getElementById('login-error').classList.add('hidden');showPage('dashboard');}
+  else document.getElementById('login-error').classList.remove('hidden');
+}
+
+function startExercise(){
+  const name=document.getElementById('inp-name').value.trim();
+  if(!name){alert('Inserisci il tuo nome per iniziare.');return;}
+  const exIdx=parseInt(document.getElementById('sel-exercise').value);
+  currentEx={exerciseId:exIdx,studentName:name};
+  studentAnswers={};currentQ=0;secsLeft=50*60;
+  document.getElementById('student-entry').classList.add('hidden');
+  document.getElementById('exercise-ui').classList.remove('hidden');
+  document.getElementById('reading-panel').innerHTML=EXERCISES[exIdx].reading;
+  renderQuestion();startTimer();
+}
+
+function sectionDividerClass(st){return st==='grammatica'?' grammar':st==='periodo'?' periodo':st==='aperta'?' aperta':'';}
+function sectionLabel(st){return{comprensione:'📝 Comprensione del testo',grammatica:'🔬 Analisi logica',periodo:'🔗 Analisi del periodo',aperta:'✍️ Risposte aperte'}[st]||st;}
+function badgeClass(st){return{comprensione:'badge-blue',grammatica:'badge-purple',periodo:'badge-teal',aperta:'badge-amber'}[st]||'badge-gray';}
+
+function renderQuestion(){
+  const ex=EXERCISES[currentEx.exerciseId];
+  const q=ex.questions[currentQ];
+  const total=ex.questions.length;
+  document.getElementById('ex-progress-label').textContent='Domanda '+(currentQ+1)+' di '+total;
+  document.getElementById('ex-progress').style.width=((currentQ/total)*100)+'%';
+  const prev=currentQ>0?ex.questions[currentQ-1]:null;
+  let div='';
+  if(!prev||prev.sectionType!==q.sectionType)
+    div=`<div class="q-section-divider${sectionDividerClass(q.sectionType)}">${sectionLabel(q.sectionType)}</div>`;
+  let html=div+`<div class="q-card"><div class="q-meta"><span class="badge ${badgeClass(q.sectionType)}">${q.section}</span> &nbsp;·&nbsp; ${q.pts} punt${q.pts===1?'o':'i'}</div><div class="q-text">D${q.id}. ${q.text}</div>`;
+  if(q.type==='mc'){
+    html+='<div class="q-options">';
+    q.opts.forEach((o,i)=>{const s=studentAnswers[q.id]===i;html+=`<label class="q-opt${s?' selected':''}" onclick="selectOpt(${q.id},${i},this)"><input type="radio" name="q${q.id}"${s?' checked':''}>${o}</label>`;});
+    html+='</div>';
+  } else {
+    html+=`<textarea placeholder="Scrivi qui la tua risposta..." oninput="saveOpen(${q.id},this.value)">${escHtml(studentAnswers[q.id]||'')}</textarea>`;
+    if(q.keywords) html+=`<div class="keyword-hint"><strong>Parole guida — usa questi concetti nella tua risposta</strong>${q.keywords.map(k=>`<span class="kw-pill">${k}</span>`).join('')}</div>`;
+  }
+  html+='</div>';
+  document.getElementById('questions-panel').innerHTML=html;
+  document.getElementById('btn-prev').disabled=currentQ===0;
+  const bn=document.getElementById('btn-next');
+  if(currentQ===total-1){bn.textContent='Consegna ✓';bn.onclick=submitExercise;}
+  else{bn.textContent='Avanti →';bn.onclick=()=>exNavigate(1);}
+}
+
+function selectOpt(qid,idx,el){studentAnswers[qid]=idx;document.querySelectorAll('.q-opt').forEach(l=>l.classList.remove('selected'));el.classList.add('selected');}
+function saveOpen(qid,val){studentAnswers[qid]=val;}
+function exNavigate(dir){currentQ=Math.max(0,Math.min(EXERCISES[currentEx.exerciseId].questions.length-1,currentQ+dir));renderQuestion();}
+
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    secsLeft--;
+    const m=Math.floor(secsLeft/60),s=secsLeft%60;
+    const el=document.getElementById('ex-timer');
+    if(!el){clearInterval(timerInt);return;}
+    el.textContent=m+':'+String(s).padStart(2,'0');
+    el.className='timer-pill'+(secsLeft<=300?(secsLeft<=60?' danger':' warn'):'');
+    if(secsLeft<=0){clearInterval(timerInt);submitExercise();}
+  },1000);
+}
+
+function submitExercise(){
+  clearInterval(timerInt);
+  const ex=EXERCISES[currentEx.exerciseId];
+  let mcPts=0,correct=0,wrong=0;
+  const mcQs=ex.questions.filter(q=>q.type==='mc');
+  mcQs.forEach(q=>{if(studentAnswers[q.id]===q.correct){mcPts+=q.pts;correct++;}else wrong++;});
+  const maxMc=mcQs.reduce((a,q)=>a+q.pts,0);
+  const result={id:Date.now(),studentName:currentEx.studentName,exerciseId:currentEx.exerciseId,exerciseTitle:ex.title,date:new Date().toLocaleString('it-IT'),answers:{...studentAnswers},mcPts,maxMc,correct,wrong,openScores:{},totalPts:mcPts};
+  saveResult(result);showResults(result,ex);
+}
+
+function showResults(result,ex){
+  document.getElementById('exercise-ui').classList.add('hidden');
+  document.getElementById('results-ui').classList.remove('hidden');
+  const pct=Math.round((result.mcPts/result.maxMc)*100);
+  document.getElementById('res-name-label').textContent='Studente: '+result.studentName;
+  document.getElementById('res-score').textContent=result.mcPts;
+  document.getElementById('res-denom').textContent='/ '+result.maxMc+' pt (domande chiuse)';
+  document.getElementById('res-correct').textContent=result.correct;
+  document.getElementById('res-wrong').textContent=result.wrong;
+  const gPts=ex.questions.filter(q=>q.sectionType==='grammatica'||q.sectionType==='periodo').reduce((a,q)=>studentAnswers[q.id]===q.correct?a+q.pts:a,0);
+  document.getElementById('res-grammar').textContent=gPts;
+  let lv;if(pct>=80)lv='🎉 Ottimo — livello avanzato';else if(pct>=60)lv='✅ Buono — livello adeguato';else if(pct>=40)lv='⚠️ Sufficiente — livello base';else lv='📚 Da migliorare — livello iniziale';
+  document.getElementById('res-level-label').textContent=lv;
+  let html='';
+  ['comprensione','grammatica','periodo','aperta'].forEach(st=>{
+    const qs=ex.questions.filter(q=>q.sectionType===st);if(!qs.length)return;
+    html+=`<div style="font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.06em;margin:1.25rem 0 0.5rem;">${sectionLabel(st)}</div>`;
+    qs.forEach(q=>{
+      const ans=result.answers[q.id];
+      if(q.type==='mc'){
+        const ok=ans===q.correct;
+        html+=`<div class="ans-row ${ok?'correct':'wrong'}"><div class="ans-q"><span class="badge ${ok?'badge-green':'badge-red'}">${ok?'+'+q.pts+'pt':'0pt'}</span> D${q.id}. ${q.text}</div>`;
+        if(!ok)html+=`<div class="ans-given">La tua risposta: <strong>${ans!==undefined?q.opts[ans]:'Non risposta'}</strong><br>Risposta corretta: <strong>${q.opts[q.correct]}</strong></div>`;
+        html+='</div>';
+      } else {
+        html+=`<div class="ans-row open-ans"><div class="ans-q"><span class="badge badge-amber">Aperta · max ${q.pts}pt</span> D${q.id}. ${q.text}</div>`;
+        if(q.keywords)html+=`<div class="keyword-hint" style="margin:6px 0;"><strong>Parole guida</strong>${q.keywords.map(k=>`<span class="kw-pill">${k}</span>`).join('')}</div>`;
+        html+=`<div class="ans-given italic">${escHtml(ans||'Nessuna risposta')}</div></div>`;
+      }
+    });
+  });
+  document.getElementById('res-detail').innerHTML=html;
+}
+
+function resetExercise(){document.getElementById('results-ui').classList.add('hidden');document.getElementById('exercise-ui').classList.add('hidden');document.getElementById('student-entry').classList.remove('hidden');}
+
+function saveResult(r){const all=loadResults();all.push(r);localStorage.setItem(STORAGE_KEY,JSON.stringify(all));}
+function loadResults(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch{return[];}}
+
+function saveOpenScore(resultId,qid,score){
+  const all=loadResults();
+  const r=all.find(x=>x.id===resultId);if(!r)return;
+  if(!r.openScores)r.openScores={};
+  const p=parseInt(score);r.openScores[qid]=isNaN(p)?0:Math.max(0,p);
+  r.totalPts=r.mcPts+Object.values(r.openScores).reduce((a,v)=>a+v,0);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(all));
+}
+
+function clearAllResults(){if(!confirm('Cancellare tutti i risultati? L\'operazione non è reversibile.'))return;localStorage.removeItem(STORAGE_KEY);refreshDashboard();}
+
+function refreshDashboard(){
+  const all=loadResults();
+  const filtered=dashFilter==='all'?all:all.filter(r=>String(r.exerciseId)===dashFilter);
+  const avgMc=filtered.length?Math.round(filtered.reduce((a,r)=>a+(r.mcPts/r.maxMc*100),0)/filtered.length):0;
+  const needOpen=filtered.filter(r=>Object.keys(r.openScores||{}).length<2).length;
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-box"><div class="num">${filtered.length}</div><div class="lbl">Prove consegnate</div></div>
+    <div class="stat-box"><div class="num">${avgMc}%</div><div class="lbl">Media punteggio chiuse</div></div>
+    <div class="stat-box"><div class="num">${needOpen}</div><div class="lbl">Aperte da correggere</div></div>
+    <div class="stat-box"><div class="num">${all.length}</div><div class="lbl">Totale prove</div></div>`;
+  const list=document.getElementById('students-list');
+  if(!filtered.length){list.innerHTML='<p class="text-muted text-sm" style="margin-top:1rem;text-align:center;">Nessuna prova per questo filtro.</p>';
+    document.getElementById('avg-badge').textContent='—';document.getElementById('avg-bar').style.width='0%';return;}
+  list.innerHTML=filtered.sort((a,b)=>b.id-a.id).map(r=>{
+    const pct=Math.round((r.mcPts/r.maxMc)*100);
+    const od=Object.keys(r.openScores||{}).length,op=Object.values(r.openScores||{}).reduce((a,v)=>a+v,0);
+    const badge=od>=2?'<span class="badge badge-green">Corretto</span>':'<span class="badge badge-amber">Da correggere</span>';
+    return `<div class="student-row">
+      <div class="student-name-cell">${escHtml(r.studentName)}<br><span class="text-sm text-muted">${r.date}</span></div>
+      <div><span class="badge badge-blue" style="font-size:10px;">${escHtml(r.exerciseTitle)}</span></div>
+      <div>${r.mcPts}<span class="text-muted">/${r.maxMc}</span><div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div></div>
+      <div class="hide-mobile">${badge}<br><span class="text-sm text-muted">${od>=2?op+'pt assegnati':od+'/2 corrette'}</span></div>
+      <div><strong>${r.totalPts||r.mcPts}</strong><span class="text-muted">/58</span></div>
+      <div><button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="openDetail(${r.id})">Dettaglio →</button></div>
+    </div>`;
+  }).join('');
+  document.getElementById('avg-badge').textContent=avgMc+'%';
+  document.getElementById('avg-bar').style.width=avgMc+'%';
+  document.getElementById('dash-subtitle').textContent='Aggiornato il '+new Date().toLocaleString('it-IT');
+}
+
+function switchTab(f){
+  dashFilter=f;
+  document.querySelectorAll('#dash-tabs .tab').forEach((t,i)=>t.classList.toggle('active',(f==='all'&&i===0)||(f==='0'&&i===1)||(f==='1'&&i===2)));
+  refreshDashboard();
+}
+
+function openDetail(resultId){
+  const all=loadResults();const r=all.find(x=>x.id===resultId);if(!r)return;
+  const ex=EXERCISES[r.exerciseId];
+  const openPts=Object.values(r.openScores||{}).reduce((a,v)=>a+v,0);
+  const maxOpen=ex.questions.filter(q=>q.type==='open').reduce((a,q)=>a+q.pts,0);
+  let html=`<h2 style="font-family:'Lora',serif;font-size:20px;font-weight:600;margin-bottom:4px;">${escHtml(r.studentName)}</h2>`;
+  html+=`<p class="text-sm text-muted" style="margin-bottom:1.25rem;">${r.exerciseTitle} &nbsp;·&nbsp; ${r.date}</p>`;
+  html+=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem;">
+    <div class="stat-box"><div class="num" style="font-size:20px;">${r.mcPts}/${r.maxMc}</div><div class="lbl">Pt domande chiuse</div></div>
+    <div class="stat-box"><div class="num" style="font-size:20px;">${openPts}/${maxOpen}</div><div class="lbl">Pt risposte aperte</div></div>
+    <div class="stat-box"><div class="num" style="font-size:20px;">${r.mcPts+openPts}/58</div><div class="lbl">Totale</div></div>
+  </div>`;
+  ['comprensione','grammatica','periodo'].forEach(st=>{
+    const qs=ex.questions.filter(q=>q.sectionType===st&&q.type==='mc');if(!qs.length)return;
+    html+=`<div style="font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.06em;margin:1rem 0 0.5rem;">${sectionLabel(st)}</div>`;
+    qs.forEach(q=>{
+      const ans=r.answers[q.id];const ok=ans===q.correct;
+      html+=`<div class="ans-row ${ok?'correct':'wrong'}"><div class="ans-q"><span class="badge ${ok?'badge-green':'badge-red'}">${ok?'+'+q.pts+'pt':'0pt'}</span> D${q.id}. ${q.text}</div>`;
+      if(!ok)html+=`<div class="ans-given">Risposta: <strong>${escHtml(ans!==undefined?q.opts[ans]:'Non risposta')}</strong> &nbsp;·&nbsp; Corretta: <strong>${escHtml(q.opts[q.correct])}</strong></div>`;
+      html+='</div>';
+    });
+  });
+  html+=`<div style="font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.06em;margin:1.5rem 0 0.75rem;">✍️ Risposte aperte — assegna punteggio</div>`;
+  ex.questions.filter(q=>q.type==='open').forEach(q=>{
+    const ans=r.answers[q.id]||'';const cur=r.openScores?.[q.id]??'';
+    html+=`<div class="ans-row open-ans" style="margin-bottom:14px;">`;
+    html+=`<div class="ans-q"><span class="badge badge-amber">D${q.id} · max ${q.pts}pt</span> ${escHtml(q.text)}</div>`;
+    if(q.keywords)html+=`<div class="keyword-hint" style="margin:8px 0 6px;"><strong>Parole guida</strong>${q.keywords.map(k=>`<span class="kw-pill">${k}</span>`).join('')}</div>`;
+    html+=`<div class="ans-given italic" style="margin:8px 0;background:white;padding:8px 10px;border-radius:var(--rm);border:1px solid #e8d5a0;white-space:pre-wrap;">${escHtml(ans||'Nessuna risposta')}</div>`;
+    if(q.rubric){
+      html+=`<div class="rubric-box"><strong>Griglia di valutazione</strong>`;
+      q.rubric.forEach(row=>html+=`<div class="rubric-row"><span class="r-pts">${row[0]}</span><span>${row[1]}</span></div>`);
+      html+=`</div>`;
+    }
+    html+=`<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+      <label style="margin:0;font-size:13px;white-space:nowrap;">Punteggio (0–${q.pts}):</label>
+      <input type="number" min="0" max="${q.pts}" value="${cur}" style="width:70px;" oninput="saveOpenScore(${r.id},${q.id},this.value)" />
+    </div></div>`;
+  });
+  const tot=r.mcPts+Object.values(r.openScores||{}).reduce((a,v)=>a+v,0);
+  html+=`<div class="flex-between mt-lg" style="border-top:1px solid var(--paper3);padding-top:1rem;">
+    <div><strong style="font-size:17px;">Totale: ${tot} / 58 pt</strong></div>
+    <button class="btn btn-success" onclick="closeModal(null);">Salva e chiudi ✓</button>
+  </div>`;
+  document.getElementById('modal-body').innerHTML=html;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modal-overlay'))return;
+  document.getElementById('modal-overlay').classList.remove('open');
+  refreshDashboard();
+}
+
+function exportCSV(){
+  const all=loadResults();if(!all.length){alert('Nessun risultato da esportare.');return;}
+  const rows=[['Nome','Esercitazione','Data','Pt chiuse','Max chiuse','Pt aperte','Totale']];
+  all.forEach(r=>{const op=Object.values(r.openScores||{}).reduce((a,v)=>a+v,0);rows.push([r.studentName,r.exerciseTitle,r.date,r.mcPts,r.maxMc,op,r.mcPts+op]);});
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='invalsi_risultati.csv';a.click();URL.revokeObjectURL(url);
+}
+
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
